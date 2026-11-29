@@ -336,7 +336,7 @@ p {
   font-family: var(--font-serif);
   font-size: var(--text-base);
   color: var(--color-text-secondary);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.5;
   margin-top: clamp(0.35rem, 1vw, 0.75rem);
@@ -348,6 +348,7 @@ p {
   margin-bottom: 0;
   font-family: var(--font-serif);
   font-size: var(--text-base);
+  font-weight: 500;
   color: var(--color-text-secondary);
 }
 .hero-links-sep {
