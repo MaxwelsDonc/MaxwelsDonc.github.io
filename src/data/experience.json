@@ -3,18 +3,18 @@
     "date": "2026.11 – Present",
     "title": "Evaluation Algorithm Intern",
     "company": "TensorWorld (物原科技)",
-    "description": "Setting up the company's evaluation system: defining what the models are measured on, how results are scored, and the pipeline that keeps evaluation running as a repeatable, comparable process."
+    "description": "Setting up the company's evaluation system. Defining what the models are evaluated on, how results are scored, and how the pipeline stays repeatable."
   },
   {
     "date": "2026.08 – 2026.11",
     "title": "Multimodal Evaluation Algorithm Intern",
     "company": "Kling AI, Kuaishou (可灵 AI · 快手)",
-    "description": "Built MLLM-as-Judge evaluation pipelines for image stylization (human agreement lifted from 56% to 71%); designed a VLLM-OCR coupled detector for text-rendering defects in generated content; distilled VQA/Rubric quality signals into reward models for RL-stage training alignment."
+    "description": "Built MLLM-as-Judge evaluation pipelines for image stylization, raising agreement with human judgments from 56% to 71%. Designed a VLLM-OCR detector for text-rendering defects in generated content. Distilled VQA and rubric quality signals into reward models for reinforcement learning."
   },
   {
     "date": "2026.04 – 2026.08",
     "title": "LLM Evaluation Algorithm Intern",
     "company": "Doubao Mobile Assistant, ByteDance (豆包手机助手 · 字节跳动)",
-    "description": "Designed the evaluation framework for proactive agent suggestions; built a PRD-to-test-case generation workflow (AI-generated cases up to 60%); led SenWorld, a persona-agent and digital-twin simulation environment that yields oracle-labeled, annotation-free evaluation data (accepted at ISSREW 2026)."
+    "description": "Designed the evaluation framework for proactive agent suggestions. Built a PRD-to-test-case workflow that raised AI-generated cases to 60%. Led SenWorld, a persona-agent and digital-twin simulation that produces evaluation data with known answers. Accepted to ISSREW 2026."
   }
 ]

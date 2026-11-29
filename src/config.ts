@@ -4,7 +4,7 @@
 
 export const site = {
   title: "Zhou Zenghui",
-  description: "Ph.D. candidate at Beihang University — reliable evaluation of intelligent systems",
+  description: "Ph.D. candidate at Beihang University — evaluating intelligent systems without ground truth",
   url: "https://zhouzenghui.site",
   lang: "en",
   /** Google Analytics ID. Remove or set to "" to disable. */

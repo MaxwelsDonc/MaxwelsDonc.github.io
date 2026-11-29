@@ -9,9 +9,9 @@
     {
       "heading": "Journal Reviewer",
       "items": [
-        { "role": "Reviewer", "text": "Artificial Intelligence Review (Springer)" },
-        { "role": "Reviewer", "text": "Expert Systems with Applications (Elsevier)" },
-        { "role": "Reviewer", "text": "Scientific Reports (Nature Portfolio)" }
+        { "role": "Reviewer", "text": "Artificial Intelligence Review (Springer)." },
+        { "role": "Reviewer", "text": "Expert Systems with Applications (Elsevier)." },
+        { "role": "Reviewer", "text": "Scientific Reports (Nature Portfolio)." }
       ]
     },
     {
@@ -25,7 +25,7 @@
       "heading": "Teaching & Mentoring",
       "items": [
         { "role": "Leadership", "text": "President of Beihang Toastmasters Club (2022 – 2023)." },
-        { "role": "Leadership", "text": "Academic Counselor & Director of Academic Support Center, SASEE, Beihang University (2021 – 2024)." },
+        { "role": "Leadership", "text": "Academic Counselor & Director of the Academic Support Center, SASEE, Beihang University (2021 – 2024)." },
         { "role": "Teaching", "text": "Teaching Assistant, Discrete Mathematics, Beihang University (2020 – 2021)." }
       ]
     }
