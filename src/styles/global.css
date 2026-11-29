@@ -278,6 +278,36 @@ main {
   letter-spacing: 0.04em;
 }
 
+/* Icons and copyright stack on the left; the badge sits on the right, centred
+   against that whole block rather than against the icon row alone. */
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  width: 100%;
+}
+.footer-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+/* Not By AI badge — official SVG, used unmodified at its native 131x42 size.
+   The guidelines forbid recolouring it or shrinking it below 42px tall. */
+.footer-badge {
+  display: inline-block;
+  margin-left: auto;
+  line-height: 0;
+}
+.footer-badge img {
+  display: block;
+  width: auto;
+  height: 42px;
+}
+
 /* ============================================
    Typography
    ============================================ */
