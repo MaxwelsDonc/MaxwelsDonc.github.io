@@ -5,11 +5,11 @@
     "link": "https://www.tensorworld.com",
     "linkText": "TensorWorld",
     "suffix": " as an Evaluation Algorithm Intern.",
-    "detail": "Building the company's evaluation system from scratch — what gets measured, how it is scored, and the pipeline that runs it."
+    "detail": "Setting up how the company's models are evaluated and how their results are scored."
   },
   {
     "date": "2026.09",
-    "text": "ACM TOSEM (CCF-A) published my first-author paper on code comments in Qiskit, a quantum software development kit."
+    "text": "My first-author paper on code comments in Qiskit, a quantum software development kit, is out in ACM TOSEM (CCF-A)."
   },
   {
     "date": "2026.08",
@@ -17,20 +17,20 @@
     "link": "https://klingai.com",
     "linkText": "Kling AI (Kuaishou)",
     "suffix": " as a Multimodal Evaluation Algorithm Intern.",
-    "detail": "Working on MLLM-as-Judge evaluation pipelines and reward modeling."
+    "detail": "Built MLLM-as-Judge pipelines and reward models for image stylization."
   },
   {
     "date": "2026.07",
-    "text": "Our paper on SenWorld was accepted at ISSREW 2026 (co-located with IEEE ISSRE).",
-    "detail": "A digital-twin simulation for generating context-rich, oracle-labeled evaluation data."
+    "text": "Our paper on SenWorld was accepted to ISSREW 2026 (co-located with IEEE ISSRE).",
+    "detail": "A digital-twin simulation that produces evaluation data with known answers."
   },
   {
     "date": "2025.12",
-    "text": "Honored as the Merit Student of Beijing (City-level Honor)."
+    "text": "Named a Beijing Merit Student (city-level honor)."
   },
   {
     "date": "2025.11",
-    "text": "Open-sourced a Response Letter LaTeX Template on ",
+    "text": "Open-sourced a LaTeX template for response letters on ",
     "link": "https://github.com/MaxwelsDonc/responseLetterLatexTemplate",
     "linkText": "GitHub",
     "suffix": "."
