@@ -320,15 +320,15 @@ p {
 }
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, calc(6vw - 0.15rem), 4rem);
+  font-size: clamp(1.75rem, calc(6vw - 0.15rem), 3rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   color: var(--color-text);
   line-height: 1.05;
 }
 .hero-subtitle {
-  font-family: var(--font-sans);
-  font-size: clamp(0.9375rem, calc(1.15vw + 0.55rem), var(--text-lg));
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -340,8 +340,8 @@ p {
 .hero-links {
   margin-top: clamp(0.75rem, 1.5vw, 1rem);
   margin-bottom: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(0.75rem, calc(0.55vw + 0.68rem), 1rem);
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
 }
 .hero-links-sep {
@@ -398,12 +398,13 @@ p {
   margin-bottom: 0;
 }
 
-/* Body text (About Me paragraphs) */
+/* Body text (About Me paragraphs) — same ink as the name and entry titles,
+   so the opening paragraphs read as primary content rather than secondary. */
 .section p {
   font-family: var(--font-serif);
   font-size: var(--text-base);
   line-height: 1.75;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   font-variant-numeric: oldstyle-nums;
 }
 .section p a {
