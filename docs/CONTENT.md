@@ -47,18 +47,28 @@ In `src/data/publications.json`, add to the right section's `papers` array:
 {
   "title": "Paper Title",
   "venue": "ICSE 2027",
+  "tier": "CCF-A",
   "authors": "**Zhou Zenghui**, Co-Author, et al.",
-  "paperId": "mrf-JvkAAAAJ:FULL_PAPER_ID"
+  "paperId": "mrf-JvkAAAAJ:FULL_PAPER_ID",
+  "tags": ["LLM Evaluation", "Metamorphic Testing"],
+  "tldr": "One-sentence summary of the core contribution.",
+  "image": "/images/papers/icse27.png",
+  "imageCaption": "Figure 1 · Overview",
+  "links": [
+    { "label": "Code", "href": "https://github.com/..." }
+  ]
 }
 ```
 - `**bold**` in `authors` marks your name (renders bold).
 - `paperId` is the **full** Google Scholar `author_pub_id`
   (`mrf-JvkAAAAJ:xxxxx`), not just the suffix. The citation count is
   fetched automatically from the Scholar CDN. **Optional** — omit it for
-  papers not yet indexed (e.g. just-accepted); the title then renders as
-  plain text without a Scholar link.
+  papers not yet indexed (e.g. just-accepted).
 - `link` is optional (e.g. an arXiv URL). When present, the title links
   there instead of Google Scholar.
+- `tier`, `tags`, `tldr`, `image`, `imageCaption`, and `links` are all
+  **optional**. Adding `image` switches the paper to a left-figure /
+  right-text layout with click-to-enlarge lightbox.
 
 ### Add an honor / project / service
 Match the shape already in the corresponding JSON file. Use plain `&`, not

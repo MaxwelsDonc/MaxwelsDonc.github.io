@@ -1,14 +1,20 @@
 ---
+import SectionIcon, { type SectionIconName } from "./SectionIcon.astro";
+
 export interface Props {
   title: string;
   id?: string;
+  icon?: SectionIconName;
 }
-const { title, id } = Astro.props;
+const { title, id, icon } = Astro.props;
 ---
 
 <section class="section" {...(id ? { id } : {})}>
   <div class="content-container">
-    <h2 class="section-heading">{title}</h2>
+    <h2 class="section-heading">
+      {icon && <SectionIcon name={icon} />}
+      <span>{title}</span>
+    </h2>
     <div><slot /></div>
   </div>
 </section>

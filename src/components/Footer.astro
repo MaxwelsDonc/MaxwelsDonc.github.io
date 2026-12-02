@@ -1,11 +1,11 @@
 ---
-import { author } from "../config";
+const buildDate = new Date().toISOString().slice(0, 10);
 ---
 
 <footer class="site-footer">
   <div class="content-container">
     <div class="footer-main">
-      <p class="footer-copy">&copy; {new Date().getFullYear()} {author.name}</p>
+      <p class="footer-copy">Last updated {buildDate}</p>
       <a
         class="footer-badge"
         href="https://notbyai.fyi/"
