@@ -13,7 +13,7 @@
     {
       "heading": "Scholarships & Competitions",
       "items": [
-        { "date": "2019, 2020", "level": "University", "text": "First-class Academic Excellence Scholarship, Beihang University." },
+        { "date": "2019–20", "level": "University", "text": "First-class Academic Excellence Scholarship, Beihang University." },
         { "date": "2017", "level": "Competition", "text": "Meritorious Winner, Mathematical Contest in Modeling (MCM/ICM)." },
         { "date": "2017", "level": "University", "text": "First-class Scholarship for Academic Competitions, Beihang University." }
       ]
@@ -21,8 +21,8 @@
     {
       "heading": "Leadership & Service",
       "items": [
-        { "date": "2022, 2023", "level": "University", "text": "Outstanding Part-time Counselor, Beihang University." },
-        { "date": "2017, 2022, 2023", "level": "University", "text": "Outstanding Student Leader, Beihang University." },
+        { "date": "2022–23", "level": "University", "text": "Outstanding Part-time Counselor, Beihang University." },
+        { "date": "2022–23", "level": "University", "text": "Outstanding Student Leader, Beihang University." },
         { "date": "2022", "level": "University", "text": "Outstanding Member of the Communist Youth League, Beihang University." }
       ]
     }

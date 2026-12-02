@@ -1,20 +1,23 @@
 [
   {
-    "date": "2026.11 – Present",
-    "title": "Evaluation Algorithm Intern",
+    "date": "2026.11",
+    "title": "World Model Evaluation Algorithm Intern",
     "company": "TensorWorld (物原科技)",
-    "description": "Setting up the company's evaluation system. Defining what the models are evaluated on, how results are scored, and how the pipeline stays repeatable."
+    "logo": "/images/logos/tensorworld.png",
+    "description": "Building the company's world-model evaluation system from scratch—covering physical realism, reference consistency, and multi-view interaction—to establish attributable, reproducible scoring across iterations. Designed Seed Bench to validate the launch of TensorOrbit, and built an automated DeepSeek Harness VQA pipeline achieving 75%+ human agreement for fast post-training verification."
   },
   {
-    "date": "2026.08 – 2026.11",
+    "date": "2026.08",
     "title": "Multimodal Evaluation Algorithm Intern",
     "company": "Kling AI, Kuaishou (可灵 AI · 快手)",
-    "description": "Built MLLM-as-Judge evaluation pipelines for image stylization, raising agreement with human judgments from 56% to 71%. Designed a VLLM-OCR detector for text-rendering defects in generated content. Distilled VQA and rubric quality signals into reward models for reinforcement learning."
+    "logo": "/images/logos/kuaishou.svg",
+    "description": "Built MLLM-as-Judge pipelines for image stylization with BP-calibrated rubric weights (raising human agreement from 56% to 71%), a coupled VLM-OCR detector for text-rendering defects, and a 4,000+ case long-image benchmark. Independently trained a Qwen-4B image-quality reward model with BT loss for RL alignment, and led failure attribution for external leaderboards including Artificial Analysis."
   },
   {
-    "date": "2026.04 – 2026.08",
+    "date": "2026.04",
     "title": "LLM Evaluation Algorithm Intern",
     "company": "Doubao Mobile Assistant, ByteDance (豆包手机助手 · 字节跳动)",
-    "description": "Designed the evaluation framework for proactive agent suggestions. Built a PRD-to-test-case workflow that raised AI-generated cases to 60%. Led SenWorld, a persona-agent and digital-twin simulation that produces evaluation data with known answers. Accepted to ISSREW 2026."
+    "logo": "/images/logos/bytedance.svg",
+    "description": "Established the evaluation framework for proactive mobile-agent suggestions across context sensing, trigger timing, and multi-turn long-context loops, and built a PRD-to-test-case workflow raising AI-generated cases to 60%. Led SenWorld, a persona-agent and digital-twin sandbox that produces zero-annotation, ground-truth evaluation data (first-author paper accepted to ISSREW 2026)."
   }
 ]

@@ -9,7 +9,8 @@
   },
   {
     "date": "2026.09",
-    "text": "My first-author paper on code comments in Qiskit, a quantum software development kit, is out in ACM TOSEM (CCF-A)."
+    "text": "First-author paper on Qiskit code comments is out in ACM TOSEM (CCF-A).",
+    "detail": "Introduced the first code-comment dataset for quantum software engineering."
   },
   {
     "date": "2026.08",
@@ -26,13 +27,15 @@
   },
   {
     "date": "2025.12",
-    "text": "Named a Beijing Merit Student (city-level honor)."
+    "text": "Named a Beijing Merit Student (city-level honor).",
+    "detail": "Awarded by the Beijing Municipal Education Commission for academic and research excellence."
   },
   {
     "date": "2025.11",
     "text": "Open-sourced a LaTeX template for response letters on ",
     "link": "https://github.com/MaxwelsDonc/responseLetterLatexTemplate",
     "linkText": "GitHub",
-    "suffix": "."
+    "suffix": ".",
+    "detail": "A clean point-by-point rebuttal template for journal and conference revisions."
   }
 ]

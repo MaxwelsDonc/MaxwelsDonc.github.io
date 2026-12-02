@@ -1,0 +1,37 @@
+---
+export type SectionIconName = "news" | "experience" | "publications" | "honors";
+
+export interface Props {
+  name: SectionIconName;
+}
+const { name } = Astro.props;
+---
+
+{name === "news" && (
+  <svg class="section-icon" width="17" height="17" viewBox="1.5 1.5 21 21" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+  </svg>
+)}
+
+{name === "experience" && (
+  <svg class="section-icon" width="17" height="17" viewBox="0.5 0.5 23 23" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="7" width="20" height="14" rx="2" />
+    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+    <path d="M2 12h20" />
+  </svg>
+)}
+
+{name === "publications" && (
+  <svg class="section-icon" width="17" height="17" viewBox="0.5 0.5 23 23" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+  </svg>
+)}
+
+{name === "honors" && (
+  <svg class="section-icon" width="17" height="17" viewBox="2 1 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="6" />
+    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+  </svg>
+)}

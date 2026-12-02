@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
-import CitationCount from "../components/CitationCount.astro";
 
 import { author, homePage } from "../config";
 import { mdInline } from "../utils/content";
@@ -42,16 +41,34 @@ const newsItems = ([...news] as NewsItem[])
   .sort((a, b) => ymToDate(b.date) - ymToDate(a.date))
   .slice(0, 5);
 
+type ExperienceItem = {
+  date: string;
+  title: string;
+  company: string;
+  logo?: string;
+  monogram?: string;
+  description: string;
+  highlights?: string[];
+};
+const experienceItems = experience as ExperienceItem[];
+
+type PaperLink = { label: string; href: string };
 type Paper = {
   title: string;
   venue: string;
+  tier?: string;
   paperId?: string;
   /** Direct link (e.g. arXiv); takes precedence over the Scholar link. */
   link?: string;
+  links?: PaperLink[];
   authors: string;
+  tags?: string[];
+  tldr?: string;
+  image?: string;
+  imageCaption?: string;
 };
 type PubSection = { heading: string; papers: Paper[] };
-const pubSections = (publications.sections as PubSection[]);
+const pubSections = publications.sections as PubSection[];
 ---
 
 <BaseLayout>
@@ -59,7 +76,7 @@ const pubSections = (publications.sections as PubSection[]);
 
   {s.aboutMe && (
     <div class="reveal">
-      <section class="section">
+      <section class="section section-intro">
         <div class="content-container">
           {introParagraphs.map((p: string) => <p set:html={mdInline(p.trim())} />)}
         </div>
@@ -69,10 +86,10 @@ const pubSections = (publications.sections as PubSection[]);
 
   {s.news && newsItems.length > 0 && (
     <div class="reveal">
-      <Section title="News" id="news">
+      <Section title="News" id="news" icon="news">
         <ul class="row-list reveal-stagger">
           {newsItems.map((item) => (
-            <li class="row">
+            <li class="row news-row">
               <span class="row-label">{item.date}</span>
               <div class="row-body">
                 <div class="row-title">
@@ -91,13 +108,16 @@ const pubSections = (publications.sections as PubSection[]);
 
   {s.experience && (
     <div class="reveal">
-      <Section title="Experience" id="experience">
+      <Section title="Experience" id="experience" icon="experience">
         <ul class="row-list reveal-stagger">
-          {experience.map((item) => (
-            <li class="row">
+          {experienceItems.map((item) => (
+            <li class="row exp-row">
               <span class="row-label">{item.date}</span>
               <div class="row-body">
-                <div class="row-title"><strong>{item.title}</strong>, {item.company}.</div>
+                <div class="row-title exp-company">
+                  {item.logo && <img class="exp-logo" src={item.logo} alt="" loading="lazy" />}
+                  <strong>{item.company}</strong>
+                </div>
                 <div class="row-desc">{item.description}</div>
               </div>
             </li>
@@ -109,32 +129,52 @@ const pubSections = (publications.sections as PubSection[]);
 
   {s.publications && (
     <div class="reveal">
-      <Section title="Publications" id="publications">
+      <Section title="Publications" id="publications" icon="publications">
         {pubSections.map((section) => (
-          <>
+          <div class="pub-group">
             <p class="cv-subheading">{section.heading}</p>
-            {section.papers.map((paper) => {
-              const href = paper.link ?? (paper.paperId ? scholarUrl(paper.paperId) : null);
-              return (
-              <div class="row">
-                <span class="row-label">{paper.venue}</span>
-                <div class="row-body">
-                  <div class="row-title">
-                    {href ? (
-                      <a href={href}>{paper.title}</a>
-                    ) : (
-                      paper.title
+            <div class="paper-list">
+              {section.papers.map((paper) => {
+                const href = paper.link ?? (paper.paperId ? scholarUrl(paper.paperId) : null);
+                return (
+                  <article class:list={["row", "paper-card", paper.image && "has-media"]}>
+                    <span class="row-label">{paper.venue}</span>
+
+                    {paper.image && (
+                      <div class="paper-media">
+                        <button
+                          type="button"
+                          class="paper-media-btn"
+                          data-lightbox-src={paper.image}
+                          data-lightbox-caption={paper.imageCaption ?? paper.title}
+                          aria-label={`Enlarge figure for ${paper.title}`}
+                        >
+                          <img src={paper.image} alt={paper.imageCaption ?? paper.title} loading="lazy" decoding="async" />
+                        </button>
+                        {paper.imageCaption && <p class="paper-media-caption">{paper.imageCaption}</p>}
+                      </div>
                     )}
-                  </div>
-                  <div class="row-sub">
-                    {paper.paperId && <CitationCount paperId={paper.paperId} />}
-                    <span set:html={mdInline(paper.authors)} />
-                  </div>
-                </div>
-              </div>
-              );
-            })}
-          </>
+
+                    <div class="paper-content">
+                      <div class="paper-title">
+                        {href ? (
+                          <a href={href} target="_blank" rel="noopener noreferrer">
+                            {paper.title}
+                          </a>
+                        ) : (
+                          paper.title
+                        )}
+                      </div>
+
+                      <div class="paper-authors" set:html={mdInline(paper.authors)} />
+
+                      {paper.tldr && <p class="paper-tldr">{paper.tldr}</p>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         ))}
       </Section>
     </div>
@@ -183,7 +223,7 @@ const pubSections = (publications.sections as PubSection[]);
 
   {s.honors && (
     <div class="reveal">
-      <Section title="Honors and Awards" id="honors">
+      <Section title="Honors and Awards" id="honors" icon="honors">
         <div class="rows-compact">
           {honors.sections.map((section) => (
             <>
@@ -236,4 +276,43 @@ const pubSections = (publications.sections as PubSection[]);
       </Section>
     </div>
   )}
+
+  <!-- Lightbox modal for optional paper figures -->
+  <div class="lightbox-backdrop" id="paperLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
 </BaseLayout>
+
+<script>
+  // Paper figure lightbox
+  const lightbox = document.getElementById("paperLightbox");
+  const lightboxImg = document.getElementById("lightboxImg") as HTMLImageElement | null;
+  const lightboxCaption = document.getElementById("lightboxCaption");
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = btn.dataset.lightboxSrc ?? "";
+      lightboxImg.alt = btn.dataset.lightboxCaption ?? "";
+      lightboxCaption.textContent = btn.dataset.lightboxCaption ?? "";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+</script>
