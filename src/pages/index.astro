@@ -56,6 +56,7 @@ type PaperLink = { label: string; href: string };
 type Paper = {
   title: string;
   venue: string;
+  presentation?: string;
   tier?: string;
   paperId?: string;
   doi?: string;
@@ -74,10 +75,14 @@ const pubSections = publications.sections as PubSection[];
 
 function paperLinks({ doi, arxiv, links = [], link, paperId }: Paper) {
   const preprint = arxiv && `https://arxiv.org/abs/${arxiv}`;
-  const paperUrl = doi ? `https://doi.org/${doi}` : preprint;
+  const publisher = doi && `https://doi.org/${doi}`;
   const resources: PaperLink[] = [];
-  if (paperUrl) resources.push({ label: "Paper", href: paperUrl });
-  if (doi && preprint) resources.push({ label: "arXiv", href: preprint });
+  if (publisher) resources.push({ label: "Paper", href: publisher });
+  if (preprint) {
+    resources.push(publisher
+      ? { label: "PDF", href: `https://arxiv.org/pdf/${arxiv}` }
+      : { label: "arXiv", href: preprint });
+  }
   resources.push(...links);
   if (doi || arxiv) {
     resources.push({
@@ -87,7 +92,7 @@ function paperLinks({ doi, arxiv, links = [], link, paperId }: Paper) {
         : `https://arxiv.org/bibtex/${arxiv}`,
     });
   }
-  const href = link ?? (paperId ? scholarUrl(paperId) : paperUrl);
+  const href = link ?? (paperId ? scholarUrl(paperId) : publisher || preprint);
   return { href, resources };
 }
 ---
@@ -188,6 +193,7 @@ function paperLinks({ doi, arxiv, links = [], link, paperId }: Paper) {
                       </div>
 
                       <div class="paper-authors" set:html={mdInline(paper.authors)} />
+                      {paper.presentation && <div class="paper-presentation">{paper.presentation}</div>}
 
                       {paper.tldr && <p class="paper-tldr">{paper.tldr}</p>}
                       {resources.length > 0 && (

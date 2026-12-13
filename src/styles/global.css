@@ -750,6 +750,12 @@ body strong {
 .paper-tldr {
   margin-bottom: 0;
 }
+.paper-presentation {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-row-label);
+}
 .paper-links {
   display: flex;
   flex-wrap: wrap;

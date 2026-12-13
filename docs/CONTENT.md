@@ -66,9 +66,11 @@ In `src/data/publications.json`, add to the right section's `papers` array:
   papers not yet indexed (e.g. just-accepted).
 - `link` is optional (e.g. an arXiv URL). When present, the title links
   there instead of Google Scholar.
-- Set `doi` or `arxiv` to the identifier alone to generate Paper and BibTeX
-  links below the summary. If both are present, the DOI supplies the citation
-  and the preprint gets its own arXiv link. Add code or datasets in `links`.
+- Set `doi` for Paper or `arxiv` for arXiv. With both identifiers, the
+  links are Paper and PDF. BibTeX uses the DOI when available. Add code,
+  datasets or videos in `links`.
+- Use `presentation` for a short track note under the authors. Keep the
+  original journal in `venue` for Journal First presentations.
 - `tier`, `tags`, `tldr`, `image`, `imageCaption`, and `links` are all
   **optional**. Adding `image` switches the paper to a left-figure /
   right-text layout with click-to-enlarge lightbox.
