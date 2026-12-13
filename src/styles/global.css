@@ -326,6 +326,10 @@ p {
   gap: 0.65rem;
 }
 .hero h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-md);
   font-family: var(--font-body);
   font-size: clamp(1.9rem, calc(5vw + 0.1rem), 2.9rem);
   font-weight: var(--weight-bold);
@@ -333,6 +337,13 @@ p {
   color: var(--color-text);
   line-height: 1.05;
   margin: 0;
+}
+.hero-name-cn {
+  font-size: max(1rem, 0.52em);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
 }
 .hero-subtitle {
   font-family: var(--font-body);
@@ -396,6 +407,9 @@ p {
 }
 
 @media (max-width: 560px) {
+  .hero h1 {
+    font-size: clamp(1.5rem, 8vw, 1.9rem);
+  }
   .hero-lockup {
     row-gap: 0.85rem;
   }
@@ -735,6 +749,22 @@ body strong {
 }
 .paper-tldr {
   margin-bottom: 0;
+}
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-sm);
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 2;
+}
+.paper-links a {
+  color: var(--color-accent-hover);
+  text-decoration: none;
+}
+.paper-links a:hover {
+  color: var(--color-text);
 }
 
 @media (max-width: 680px) {

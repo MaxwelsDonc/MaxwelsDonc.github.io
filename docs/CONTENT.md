@@ -48,7 +48,7 @@ In `src/data/publications.json`, add to the right section's `papers` array:
   "title": "Paper Title",
   "venue": "ICSE 2027",
   "tier": "CCF-A",
-  "authors": "**Zhou Zenghui**, Co-Author, et al.",
+  "authors": "**Zenghui Zhou**, Co-Author, et al.",
   "paperId": "mrf-JvkAAAAJ:FULL_PAPER_ID",
   "tags": ["LLM Evaluation", "Metamorphic Testing"],
   "tldr": "One-sentence summary of the core contribution.",
@@ -66,6 +66,9 @@ In `src/data/publications.json`, add to the right section's `papers` array:
   papers not yet indexed (e.g. just-accepted).
 - `link` is optional (e.g. an arXiv URL). When present, the title links
   there instead of Google Scholar.
+- Set `doi` or `arxiv` to the identifier alone to generate Paper and BibTeX
+  links below the summary. If both are present, the DOI supplies the citation
+  and the preprint gets its own arXiv link. Add code or datasets in `links`.
 - `tier`, `tags`, `tldr`, `image`, `imageCaption`, and `links` are all
   **optional**. Adding `image` switches the paper to a left-figure /
   right-text layout with click-to-enlarge lightbox.

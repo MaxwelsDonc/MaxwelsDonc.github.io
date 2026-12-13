@@ -12,7 +12,10 @@ const emailEncoded = author.email ? btoa(author.email) : "";
     <div class="hero-inner">
       <div class="hero-lockup">
         <div class="hero-intro">
-          <h1>{homePage.name}</h1>
+          <h1>
+            <span>{homePage.name}</span>
+            {homePage.nameCn && <span class="hero-name-cn" lang="zh-CN">{homePage.nameCn}</span>}
+          </h1>
           <p class="hero-subtitle">{homePage.subtitle}</p>
         </div>
         <img class="hero-avatar" src={author.avatar} alt={`Portrait of ${homePage.name}`} />

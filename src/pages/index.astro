@@ -58,6 +58,8 @@ type Paper = {
   venue: string;
   tier?: string;
   paperId?: string;
+  doi?: string;
+  arxiv?: string;
   /** Direct link (e.g. arXiv); takes precedence over the Scholar link. */
   link?: string;
   links?: PaperLink[];
@@ -69,6 +71,25 @@ type Paper = {
 };
 type PubSection = { heading: string; papers: Paper[] };
 const pubSections = publications.sections as PubSection[];
+
+function paperLinks({ doi, arxiv, links = [], link, paperId }: Paper) {
+  const preprint = arxiv && `https://arxiv.org/abs/${arxiv}`;
+  const paperUrl = doi ? `https://doi.org/${doi}` : preprint;
+  const resources: PaperLink[] = [];
+  if (paperUrl) resources.push({ label: "Paper", href: paperUrl });
+  if (doi && preprint) resources.push({ label: "arXiv", href: preprint });
+  resources.push(...links);
+  if (doi || arxiv) {
+    resources.push({
+      label: "BibTeX",
+      href: doi
+        ? `https://api.crossref.org/works/${doi}/transform/application/x-bibtex`
+        : `https://arxiv.org/bibtex/${arxiv}`,
+    });
+  }
+  const href = link ?? (paperId ? scholarUrl(paperId) : paperUrl);
+  return { href, resources };
+}
 ---
 
 <BaseLayout>
@@ -135,7 +156,7 @@ const pubSections = publications.sections as PubSection[];
             <p class="cv-subheading">{section.heading}</p>
             <div class="paper-list">
               {section.papers.map((paper) => {
-                const href = paper.link ?? (paper.paperId ? scholarUrl(paper.paperId) : null);
+                const { href, resources } = paperLinks(paper);
                 return (
                   <article class:list={["row", "paper-card", paper.image && "has-media"]}>
                     <span class="row-label">{paper.venue}</span>
@@ -169,6 +190,13 @@ const pubSections = publications.sections as PubSection[];
                       <div class="paper-authors" set:html={mdInline(paper.authors)} />
 
                       {paper.tldr && <p class="paper-tldr">{paper.tldr}</p>}
+                      {resources.length > 0 && (
+                        <div class="paper-links">
+                          {resources.map(({ label, href }) => (
+                            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${paper.title}`}>[{label}]</a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </article>
                 );

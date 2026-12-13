@@ -2,8 +2,10 @@
 // Site Configuration — the only file you need to edit.
 // ============================================
 
+const name = "Zenghui Zhou";
+
 export const site = {
-  title: "Zhou Zenghui",
+  title: name,
   description: "Ph.D. candidate at Beihang University — evaluating intelligent systems without ground truth",
   url: "https://zhouzenghui.site",
   lang: "en",
@@ -12,7 +14,7 @@ export const site = {
 };
 
 export const author = {
-  name: "Zhou Zenghui",
+  name,
   avatar: "/images/profile.jpg",
   bio: "Ph.D. Candidate, Beihang University",
   location: "Beijing, China",
@@ -36,7 +38,8 @@ export const navigation = {
 };
 
 export const homePage = {
-  name: "Zhou Zenghui",
+  name,
+  nameCn: "周增辉",
   subtitle: "Token is cheap, attention is expensive.",
   /** Toggle sections on/off. Set false to hide a section entirely. */
   sections: {
