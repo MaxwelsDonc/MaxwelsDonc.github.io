@@ -725,13 +725,6 @@ body strong {
   line-height: 1.5;
   color: var(--color-text);
 }
-.paper-title a {
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-.paper-title a:hover {
-  color: var(--color-accent-hover);
-}
 .paper-authors-row {
   display: flex;
   flex-wrap: wrap;

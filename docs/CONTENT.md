@@ -64,11 +64,9 @@ In `src/data/publications.json`, add to the right section's `papers` array:
   (`mrf-JvkAAAAJ:xxxxx`), not just the suffix. The citation count is
   fetched automatically from the Scholar CDN. **Optional** — omit it for
   papers not yet indexed (e.g. just-accepted).
-- `link` is optional (e.g. an arXiv URL). When present, the title links
-  there instead of Google Scholar.
-- Set `doi` for Paper or `arxiv` for arXiv. With both identifiers, the
-  links are Paper and PDF. BibTeX uses the DOI when available. Add code,
-  datasets or videos in `links`.
+- Titles are plain text. Set `arxiv` to the identifier for the Paper link.
+  If absent, Paper uses `doi`. BibTeX prefers the DOI. Add code, datasets
+  or videos in `links`.
 - Use `presentation` for a short track note under the authors. Keep the
   original journal in `venue` for Journal First presentations.
 - `tier`, `tags`, `tldr`, `image`, `imageCaption`, and `links` are all
