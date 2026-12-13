@@ -385,6 +385,7 @@ p {
 }
 .hero-link-icon {
   color: var(--color-accent);
+  stroke-width: 1.45px;
   flex-shrink: 0;
 }
 .hero-link-icon * {
@@ -432,10 +433,6 @@ p {
   }
   .hero-links-sep {
     margin: 0 0.15rem;
-  }
-  .hero-link-icon {
-    width: 16px;
-    height: 16px;
   }
 }
 
