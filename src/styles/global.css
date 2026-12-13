@@ -756,11 +756,11 @@ body strong {
   line-height: 2;
 }
 .paper-links a {
-  color: var(--color-accent-hover);
+  color: var(--color-text-secondary);
   text-decoration: none;
 }
 .paper-links a:hover {
-  color: var(--color-text);
+  color: var(--color-accent);
 }
 
 @media (max-width: 680px) {
