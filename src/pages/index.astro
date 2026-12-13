@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
 
-import { author, homePage } from "../config";
+import { homePage } from "../config";
 import { mdInline } from "../utils/content";
 
 import introRaw from "../data/intro.md?raw";
@@ -17,9 +17,6 @@ import services from "../data/services.json";
 import skills from "../data/skills.json";
 
 const s = homePage.sections;
-
-const scholarUrl = (paperId: string) =>
-  `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=${author.googleScholarId}&citation_for_view=${paperId}`;
 
 const introParagraphs = introRaw.trim().split(/\n\n+/);
 
@@ -56,10 +53,11 @@ type PaperLink = { label: string; href: string };
 type Paper = {
   title: string;
   venue: string;
+  presentation?: string;
   tier?: string;
   paperId?: string;
-  /** Direct link (e.g. arXiv); takes precedence over the Scholar link. */
-  link?: string;
+  doi?: string;
+  arxiv?: string;
   links?: PaperLink[];
   authors: string;
   tags?: string[];
@@ -69,6 +67,26 @@ type Paper = {
 };
 type PubSection = { heading: string; papers: Paper[] };
 const pubSections = publications.sections as PubSection[];
+
+function paperLinks({ doi, arxiv, links = [] }: Paper) {
+  const resources: PaperLink[] = [];
+  if (arxiv || doi) {
+    resources.push({
+      label: "Paper",
+      href: arxiv ? `https://arxiv.org/abs/${arxiv}` : `https://doi.org/${doi}`,
+    });
+  }
+  resources.push(...links);
+  if (doi || arxiv) {
+    resources.push({
+      label: "BibTeX",
+      href: doi
+        ? `https://api.crossref.org/works/${doi}/transform/application/x-bibtex`
+        : `https://arxiv.org/bibtex/${arxiv}`,
+    });
+  }
+  return resources;
+}
 ---
 
 <BaseLayout>
@@ -135,7 +153,7 @@ const pubSections = publications.sections as PubSection[];
             <p class="cv-subheading">{section.heading}</p>
             <div class="paper-list">
               {section.papers.map((paper) => {
-                const href = paper.link ?? (paper.paperId ? scholarUrl(paper.paperId) : null);
+                const resources = paperLinks(paper);
                 return (
                   <article class:list={["row", "paper-card", paper.image && "has-media"]}>
                     <span class="row-label">{paper.venue}</span>
@@ -156,19 +174,19 @@ const pubSections = publications.sections as PubSection[];
                     )}
 
                     <div class="paper-content">
-                      <div class="paper-title">
-                        {href ? (
-                          <a href={href} target="_blank" rel="noopener noreferrer">
-                            {paper.title}
-                          </a>
-                        ) : (
-                          paper.title
-                        )}
-                      </div>
+                      <div class="paper-title">{paper.title}</div>
 
                       <div class="paper-authors" set:html={mdInline(paper.authors)} />
+                      {paper.presentation && <div class="paper-presentation">{paper.presentation}</div>}
 
                       {paper.tldr && <p class="paper-tldr">{paper.tldr}</p>}
+                      {resources.length > 0 && (
+                        <div class="paper-links">
+                          {resources.map(({ label, href }) => (
+                            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${paper.title}`}>[{label}]</a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </article>
                 );

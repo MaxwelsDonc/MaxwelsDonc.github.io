@@ -4,36 +4,58 @@
       "heading": "Selected Publications",
       "papers": [
         {
+          "title": "LGMT: A tool for testing the logical reasoning reliability of LLMs",
+          "venue": "ICSE",
+          "arxiv": "2610.32627",
+          "links": [
+            { "label": "Code", "href": "https://github.com/MaxwelsDonc/lgmt-tool" },
+            { "label": "Video", "href": "https://youtu.be/gou4opptu1U" }
+          ],
+          "authors": "**Zenghui Zhou**, X. Fang, Z. Zheng",
+          "tags": ["LLM Evaluation", "Metamorphic Testing"],
+          "tldr": "A tool that uses logic-grounded metamorphic transformations to check the consistency of LLM reasoning.",
+          "presentation": "Tool Demonstration"
+        },
+        {
           "title": "Code comments for quantum software development kits: An empirical study on Qiskit",
           "venue": "TOSEM",
           "tier": "CCF-A",
           "paperId": "mrf-JvkAAAAJ:Y0pCki6q_DkC",
+          "doi": "10.1145/3847113",
+          "arxiv": "2512.00766",
+          "links": [
+            { "label": "Dataset", "href": "https://doi.org/10.6084/m9.figshare.30085657.v1" }
+          ],
           "authors": "**Zenghui Zhou**, Y. Li, Y. Cai, J. Wen, X. Yu, Z. Zheng, B. Yin",
           "tags": ["Quantum SE", "Empirical Study"],
-          "tldr": "An empirical study of how developers write and maintain code comments in Qiskit, revealing domain-specific documentation patterns for quantum software engineering."
+          "tldr": "An empirical study of how developers write and maintain code comments in Qiskit, revealing domain-specific documentation patterns for quantum software engineering.",
+          "presentation": "Selected for ICSE 2027 Journal First"
         },
         {
           "title": "LGMT: Logic-grounded metamorphic testing for evaluating the reasoning reliability of LLMs",
           "venue": "KBS",
           "tier": "JCR Q1",
           "paperId": "mrf-JvkAAAAJ:eQOLeE2rZwMC",
+          "doi": "10.1016/j.knosys.2026.116324",
+          "arxiv": "2605.23965",
           "authors": "**Zenghui Zhou**, M. Li, X. Fang, X. Zhou, W. Lin, Z. Zheng",
           "tags": ["LLM Evaluation", "Metamorphic Testing", "Oracle-less Evaluation"],
-          "tldr": "Logic-grounded metamorphic relations that probe the reasoning consistency and reliability of large language models without requiring manual ground-truth labels."
+          "tldr": "Logic-grounded metamorphic relations that probe the reasoning consistency and reliability of large language models without manually labeled ground truth."
         },
         {
           "title": "Evaluating the effectiveness of neuron coverage metrics: A metamorphic-testing approach",
           "venue": "SQJ",
           "tier": "CCF-C",
           "paperId": "mrf-JvkAAAAJ:Tyk-4Ss8FVUC",
+          "doi": "10.1007/s11219-025-09716-5",
           "authors": "**Zenghui Zhou**, P.-L. Poon, T. Y. Chen, K. Qiu, Q. Zhao, Z. Zheng",
           "tags": ["Metamorphic Testing", "Oracle-less Evaluation"],
-          "tldr": "Applies metamorphic testing to systematically evaluate whether neuron coverage criteria reliably capture defect-revealing behaviors in deep neural networks."
+          "tldr": "Applies metamorphic testing to evaluate whether neuron coverage criteria reliably capture defect-revealing behaviors in deep neural networks."
         },
         {
           "title": "SenWorld: A digital-twin simulation for generating context-rich evaluation data",
           "venue": "ISSREW",
-          "paperId": "",
+          "arxiv": "2607.19949",
           "authors": "**Zenghui Zhou**, X. Li, X. Qiao, Z. Wei, T. Lei",
           "tags": ["Simulation & Agents", "LLM Evaluation", "Oracle-less Evaluation"],
           "tldr": "A persona-agent and digital-twin simulation environment that synthesizes context-rich agent evaluation datasets with verifiable ground truth."
@@ -42,6 +64,7 @@
           "title": "Follow-up test cases are better than source test cases in metamorphic testing: A preliminary study",
           "venue": "MET",
           "paperId": "mrf-JvkAAAAJ:9yKSN-GCB0IC",
+          "doi": "10.1109/MET52542.2021.00018",
           "authors": "**Zenghui Zhou**, Z. Zheng, T. Y. Chen, J. Zhou, K. Qiu",
           "tags": ["Metamorphic Testing"],
           "tldr": "A preliminary investigation comparing fault-detection effectiveness of follow-up versus source test cases in metamorphic testing."
@@ -55,25 +78,23 @@
           "title": "CC4Q Workbench: From quantum repositories to analyzable code comments",
           "venue": "ICSE",
           "tier": "Under Review",
-          "link": "https://arxiv.org/abs/2610.32651",
+          "arxiv": "2610.32651",
+          "links": [
+            { "label": "Code", "href": "https://github.com/MaxwelsDonc/cc4q-workbench" }
+          ],
           "authors": "**Zenghui Zhou**, Y. Li, Z. Zheng",
           "tags": ["Quantum SE"],
           "tldr": "An automated workbench for extracting, structuring, and analyzing code comments across quantum software repositories."
-        },
-        {
-          "title": "LGMT: A tool for testing the logical reasoning reliability of LLMs",
-          "venue": "ICSE",
-          "tier": "Under Review",
-          "link": "https://arxiv.org/abs/2610.32627",
-          "authors": "**Zenghui Zhou**, X. Fang, Z. Zheng",
-          "tags": ["LLM Evaluation", "Metamorphic Testing"],
-          "tldr": "A practical testing tool implementing logic-grounded metamorphic transformations to audit logical reasoning consistency in LLMs."
         },
         {
           "title": "PSALM: Applying proportional sampling strategy in metamorphic testing",
           "venue": "IST",
           "tier": "Under Review",
           "paperId": "mrf-JvkAAAAJ:W7OEmFMy1HYC",
+          "arxiv": "2512.13414",
+          "links": [
+            { "label": "Code", "href": "https://github.com/MaxwelsDonc/PSALM-official" }
+          ],
           "authors": "**Zenghui Zhou**, P.-L. Poon, Z. Zheng, X.-Y. Zhang",
           "tags": ["Metamorphic Testing"],
           "tldr": "Introduces a proportional sampling strategy to improve test-case selection efficiency and fault detection in metamorphic testing."
@@ -83,9 +104,10 @@
           "venue": "CSUR",
           "tier": "Under Review",
           "paperId": "mrf-JvkAAAAJ:YsMSGLbcyi4C",
+          "arxiv": "2605.13898",
           "authors": "Z. Zheng, **Zenghui Zhou**, Y. Xu, D. Ren, T. Y. Chen",
           "tags": ["LLM Evaluation", "Metamorphic Testing", "Oracle-less Evaluation"],
-          "tldr": "A systematic survey examining both how metamorphic testing evaluates LLMs and how LLMs enhance metamorphic testing workflows."
+          "tldr": "A systematic survey of how metamorphic testing evaluates LLMs and how LLMs enhance metamorphic testing workflows."
         }
       ]
     }

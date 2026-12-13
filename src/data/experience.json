@@ -4,7 +4,7 @@
     "title": "World Model Evaluation Algorithm Intern",
     "company": "TensorWorld (物原科技)",
     "logo": "/images/logos/tensorworld.png",
-    "description": "Building the company's world-model evaluation system from scratch—covering physical realism, reference consistency, and multi-view interaction—to establish attributable, reproducible scoring across iterations. Designed Seed Bench to validate the launch of TensorOrbit, and built an automated DeepSeek Harness VQA pipeline achieving 75%+ human agreement for fast post-training verification."
+    "description": "Building a world-model evaluation system from scratch—covering physical realism, reference consistency, and multi-view interaction—to establish attributable, reproducible scoring across iterations. Designed Seed Bench to validate the TensorOrbit launch and built an automated DeepSeek Harness VQA pipeline achieving 75%+ human agreement for fast post-training verification."
   },
   {
     "date": "2026.08",
@@ -18,6 +18,6 @@
     "title": "LLM Evaluation Algorithm Intern",
     "company": "Doubao Mobile Assistant, ByteDance (豆包手机助手 · 字节跳动)",
     "logo": "/images/logos/bytedance.svg",
-    "description": "Established the evaluation framework for proactive mobile-agent suggestions across context sensing, trigger timing, and multi-turn long-context loops, and built a PRD-to-test-case workflow raising AI-generated cases to 60%. Led SenWorld, a persona-agent and digital-twin sandbox that produces zero-annotation, ground-truth evaluation data (first-author paper accepted to ISSREW 2026)."
+    "description": "Established the evaluation framework for proactive mobile-agent suggestions across context sensing, trigger timing, and multi-turn long-context interactions. Built a PRD-to-test-case workflow that raised the share of AI-generated cases to 60%. Led SenWorld, a persona-agent and digital-twin sandbox that produces zero-annotation, ground-truth evaluation data (first-author paper accepted to ISSREW 2026)."
   }
 ]

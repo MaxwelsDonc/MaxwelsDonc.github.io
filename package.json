@@ -1,7 +1,7 @@
 {
   "name": "zhouzenghui-site",
   "version": "1.0.0",
-  "description": "Personal homepage of Zhou Zenghui",
+  "description": "Personal homepage of Zenghui Zhou",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

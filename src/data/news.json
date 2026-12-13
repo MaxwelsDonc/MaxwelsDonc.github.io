@@ -1,11 +1,16 @@
 [
   {
+    "date": "2026.12",
+    "text": "Two first-author papers selected for presentation at ICSE 2027.",
+    "detail": "LGMT (Tool Demonstration) and our TOSEM paper on Qiskit code comments (Journal First)."
+  },
+  {
     "date": "2026.11",
     "text": "Joined ",
     "link": "https://www.tensorworld.com",
     "linkText": "TensorWorld",
     "suffix": " as an Evaluation Algorithm Intern.",
-    "detail": "Setting up how the company's models are evaluated and how their results are scored."
+    "detail": "Building the evaluation and scoring system for world models."
   },
   {
     "date": "2026.09",

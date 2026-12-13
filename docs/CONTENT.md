@@ -48,7 +48,7 @@ In `src/data/publications.json`, add to the right section's `papers` array:
   "title": "Paper Title",
   "venue": "ICSE 2027",
   "tier": "CCF-A",
-  "authors": "**Zhou Zenghui**, Co-Author, et al.",
+  "authors": "**Zenghui Zhou**, Co-Author, et al.",
   "paperId": "mrf-JvkAAAAJ:FULL_PAPER_ID",
   "tags": ["LLM Evaluation", "Metamorphic Testing"],
   "tldr": "One-sentence summary of the core contribution.",
@@ -64,8 +64,11 @@ In `src/data/publications.json`, add to the right section's `papers` array:
   (`mrf-JvkAAAAJ:xxxxx`), not just the suffix. The citation count is
   fetched automatically from the Scholar CDN. **Optional** — omit it for
   papers not yet indexed (e.g. just-accepted).
-- `link` is optional (e.g. an arXiv URL). When present, the title links
-  there instead of Google Scholar.
+- Titles are plain text. Set `arxiv` to the identifier for the Paper link.
+  If absent, Paper uses `doi`. BibTeX prefers the DOI. Add code, datasets
+  or videos in `links`.
+- Use `presentation` for a short track note under the authors. Keep the
+  original journal in `venue` for Journal First presentations.
 - `tier`, `tags`, `tldr`, `image`, `imageCaption`, and `links` are all
   **optional**. Adding `image` switches the paper to a left-figure /
   right-text layout with click-to-enlarge lightbox.
