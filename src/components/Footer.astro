@@ -1,11 +1,11 @@
 ---
-const buildDate = new Date().toISOString().slice(0, 10);
+const buildMonth = new Date().toISOString().slice(0, 7);
 ---
 
 <footer class="site-footer">
   <div class="content-container">
     <div class="footer-main">
-      <p class="footer-copy">Last updated {buildDate}</p>
+      <p class="footer-copy">Last updated {buildMonth}</p>
       <a
         class="footer-badge"
         href="https://notbyai.fyi/"
